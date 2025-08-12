@@ -26,7 +26,14 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 			<CardContent className="flex flex-col gap-4">
 				<ul className="list-disc list-inside">
 					{video?.lessons.map((lesson) => (
-						<li key={lesson.id}>{lesson.title}</li>
+						<li key={lesson.id}>
+							<Link
+								href={`/formations/${video.id}/lessons/${lesson.id}`}
+								className="text-indigo-500 underline"
+							>
+								{lesson.title}
+							</Link>
+						</li>
 					))}
 				</ul>
 			</CardContent>
