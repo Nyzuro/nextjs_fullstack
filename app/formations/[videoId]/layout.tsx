@@ -19,7 +19,11 @@ export default async function Layout(
 					/formations/{params.videoId}
 				</Link>
 				{video.lessons.map((lesson) => (
-					<Link key={lesson.id} href={`/formations/${video.id}`}>
+					<Link
+						key={lesson.id}
+						href={`/formations/${video.id}/lessons/${lesson.id}`}
+						className="text-xs"
+					>
 						{lesson.title}
 					</Link>
 				))}
