@@ -5,6 +5,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { Metadata } from "next";
 import Link from "next/link";
 import { VIDEOS } from "../../data";
 
@@ -18,7 +19,21 @@ export async function generateStaticParams() {
 	return result;
 }
 
-export default async function Page(props: { params: Promise<{ videoId: string }> }) {
+type PageProps = {
+	params: Promise<{ videoId: string }>;
+};
+
+export const generateMetadata = async (props: PageProps): Promise<Metadata> => {
+	const params = await props.params;
+
+	const video = VIDEOS.find((video) => video.id === params.videoId);
+
+	return {
+		title: `Video - ${video?.title}`,
+	};
+};
+
+export default async function Page(props: PageProps) {
 	const params = await props.params;
 
 	const video = VIDEOS.find((video) => video.id === params.videoId);
@@ -26,8 +41,6 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 	if (!video) {
 		throw new Error("Invalid video");
 	}
-
-	await new Promise((resolve) => setTimeout(resolve, 600));
 
 	return (
 		<Card>

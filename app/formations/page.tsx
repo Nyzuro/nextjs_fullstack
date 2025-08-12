@@ -1,6 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Metadata } from "next";
 import Link from "next/link";
 import { VIDEOS } from "./data";
+
+export const metadata: Metadata = {
+	title: "Plan de formation",
+};
 
 export default function Page() {
 	return (

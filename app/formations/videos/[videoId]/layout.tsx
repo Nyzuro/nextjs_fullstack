@@ -10,8 +10,6 @@ export default async function Layout(
 
 	const video = VIDEOS.find((video) => video.id === params.videoId);
 
-	await new Promise((resolve) => setTimeout(resolve, 500));
-
 	if (!video) {
 		notFound();
 	}
