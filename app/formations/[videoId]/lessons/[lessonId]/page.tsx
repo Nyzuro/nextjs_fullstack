@@ -19,6 +19,8 @@ export default async function Page(props: {
 		throw new Error("Invalid lesson");
 	}
 
+	await new Promise((resolve) => setTimeout(resolve, 500));
+
 	return (
 		<Card>
 			<CardHeader>

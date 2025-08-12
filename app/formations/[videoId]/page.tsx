@@ -17,6 +17,8 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 		throw new Error("Invalid video");
 	}
 
+	await new Promise((resolve) => setTimeout(resolve, 500));
+
 	return (
 		<Card>
 			<CardHeader>
