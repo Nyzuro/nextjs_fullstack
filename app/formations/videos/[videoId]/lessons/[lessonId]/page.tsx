@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/card";
 import { VIDEOS } from "@app/formations/data";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export default async function Page(props: {
 	params: Promise<{ videoId: string; lessonId: string }>;
@@ -16,7 +17,7 @@ export default async function Page(props: {
 	const lesson = video?.lessons.find((lesson) => lesson.id === params.lessonId);
 
 	if (!lesson) {
-		throw new Error("Invalid lesson");
+		notFound();
 	}
 
 	await new Promise((resolve) => setTimeout(resolve, 500));
@@ -29,7 +30,7 @@ export default async function Page(props: {
 
 			<CardContent className="flex flex-col gap-4">{lesson?.description}</CardContent>
 			<CardFooter>
-				<Link href="/formations">Back</Link>
+				<Link href={`/formations/videos/${video?.id}`}>Back</Link>
 			</CardFooter>
 		</Card>
 	);

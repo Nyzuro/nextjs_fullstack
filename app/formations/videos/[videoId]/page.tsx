@@ -6,7 +6,7 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import Link from "next/link";
-import { VIDEOS } from "../data";
+import { VIDEOS } from "../../data";
 
 export default async function Page(props: { params: Promise<{ videoId: string }> }) {
 	const params = await props.params;
@@ -17,7 +17,7 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 		throw new Error("Invalid video");
 	}
 
-	await new Promise((resolve) => setTimeout(resolve, 500));
+	await new Promise((resolve) => setTimeout(resolve, 600));
 
 	return (
 		<Card>
@@ -30,7 +30,7 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 					{video?.lessons.map((lesson) => (
 						<li key={lesson.id}>
 							<Link
-								href={`/formations/${video.id}/lessons/${lesson.id}`}
+								href={`/formations/videos/${video.id}/lessons/${lesson.id}`}
 								className="text-indigo-500 underline"
 							>
 								{lesson.title}

@@ -13,7 +13,7 @@ export default function Page() {
 				{VIDEOS.map((video) => (
 					<Link
 						key={video.id}
-						href={`/formations/${video.id}`}
+						href={`/formations/videos/${video.id}`}
 						className="text-indigo-500 underline"
 					>
 						{video.title}
