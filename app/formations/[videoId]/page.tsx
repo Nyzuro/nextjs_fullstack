@@ -14,7 +14,7 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 	const video = VIDEOS.find((video) => video.id === params.videoId);
 
 	if (!video) {
-		return <p>invalid video</p>;
+		throw new Error("Invalid video");
 	}
 
 	return (
