@@ -9,6 +9,22 @@ import { VIDEOS } from "@app/formations/data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+export async function generateStaticParams() {
+	const videos = VIDEOS;
+
+	const result = videos.flatMap((video) => {
+		const params = video.lessons.map((lesson) => ({
+			videoId: video.id,
+			lessonId: lesson.id,
+		}));
+		return params;
+	});
+
+	console.log(result);
+
+	return result;
+}
+
 export default async function Page(props: {
 	params: Promise<{ videoId: string; lessonId: string }>;
 }) {
