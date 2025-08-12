@@ -5,7 +5,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import PageLayout from "@/Layout";
 import Link from "next/link";
 import { VIDEOS } from "../data";
 
@@ -19,23 +18,21 @@ export default async function Page(props: { params: Promise<{ videoId: string }>
 	}
 
 	return (
-		<PageLayout>
-			<Card>
-				<CardHeader>
-					<CardTitle>{video?.title}</CardTitle>
-				</CardHeader>
+		<Card>
+			<CardHeader>
+				<CardTitle>{video?.title}</CardTitle>
+			</CardHeader>
 
-				<CardContent className="flex flex-col gap-4">
-					<ul className="list-disc list-inside">
-						{video?.lessons.map((lesson) => (
-							<li key={lesson.id}>{lesson.title}</li>
-						))}
-					</ul>
-				</CardContent>
-				<CardFooter>
-					<Link href="/formations">Back</Link>
-				</CardFooter>
-			</Card>
-		</PageLayout>
+			<CardContent className="flex flex-col gap-4">
+				<ul className="list-disc list-inside">
+					{video?.lessons.map((lesson) => (
+						<li key={lesson.id}>{lesson.title}</li>
+					))}
+				</ul>
+			</CardContent>
+			<CardFooter>
+				<Link href="/formations">Back</Link>
+			</CardFooter>
+		</Card>
 	);
 }
