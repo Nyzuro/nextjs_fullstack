@@ -1,9 +1,25 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { prisma } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { SelectStar } from "./select-star";
 
 export default async function Page() {
 	const reviews = await prisma.review.findMany();
+
+	const setNewStar = async (reviewId: string, star: number) => {
+		"use server";
+
+		await prisma.review.update({
+			where: {
+				id: reviewId,
+			},
+			data: {
+				star,
+			},
+		});
+
+		revalidatePath("/courses");
+	};
 
 	return (
 		<Card>
@@ -15,7 +31,10 @@ export default async function Page() {
 				{reviews.map((review) => (
 					<Card key={review.id}>
 						<CardHeader>
-							<SelectStar star={review.star} />
+							<SelectStar
+								star={review.star}
+								setNewStar={setNewStar.bind(null, review.id)}
+							/>
 							<CardTitle>{review.name}</CardTitle>
 						</CardHeader>
 
