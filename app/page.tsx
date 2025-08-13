@@ -13,6 +13,22 @@ import { SelectStar } from "./(formations-layout)/courses/select-star";
 
 export default async function Home() {
 	const reviews = await prisma.review.findMany();
+
+	const changeStar = async (reviewId: string, star: number) => {
+		"use server";
+
+		await prisma.review.update({
+			where: {
+				id: reviewId,
+			},
+			data: {
+				star: star,
+			},
+		});
+
+		revalidatePath("/");
+	};
+
 	return (
 		<PageLayout>
 			{" "}
@@ -46,7 +62,10 @@ export default async function Home() {
 							</form>
 						</div>
 						<CardHeader>
-							<SelectStar star={review.star} />
+							<SelectStar
+								star={review.star}
+								OnStarChange={changeStar.bind(null, review.id)}
+							/>
 							<CardTitle>{review.name}</CardTitle>
 						</CardHeader>
 

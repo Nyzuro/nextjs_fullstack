@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 
 export const SelectStar = (props: {
 	star: number;
-	setNewStar: (star: number) => void;
+	OnStarChange: (star: number) => Promise<void>;
 }) => {
 	const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 	const [isPending, startTransition] = useTransition();
@@ -30,7 +30,7 @@ export const SelectStar = (props: {
 						key={i}
 						onClick={() => {
 							startTransition(() => {
-								props.setNewStar?.(i + 1);
+								props.OnStarChange?.(i + 1);
 							});
 						}}
 					>
